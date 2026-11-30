@@ -1,6 +1,6 @@
 -- Offline loader: runs the shared step files in both realms with FiveM globals
 -- stubbed and prints the step catalogue as JSON. Usage:
---   lua test/catalogue.lua <adapter> <file>...
+--   lua .workspace/test/catalogue.lua <adapter> <file>...
 -- Catches load-time errors (a step file touching a realm API at file scope),
 -- duplicate definitions and feature registrations for missing files.
 local adapter = arg[1]
