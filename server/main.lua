@@ -41,7 +41,7 @@ local function flushErrors(s)
     send(s.tester,'errors',{id=s.id,entries=batch})
 end
 -- Classification, traceback joining and expected errors live in shared/core.lua
--- (FFT.consoleLine/consoleRecord) so test/console.lua can cover them offline.
+-- (FFT.consoleLine/consoleRecord) so .workspace/test/console.lua can cover them offline.
 local consolePartial,consoleLast={},{}
 local function consoleRecord(resource,plain)
     local entries={}

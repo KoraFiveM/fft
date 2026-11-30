@@ -2,7 +2,7 @@
 -- joining and the per-scenario expected errors (shared/core.lua). Loads the real
 -- file with FiveM globals stubbed; the listener glue in server/main.lua (chunk
 -- reassembly, the loop over sessions) is not executed here. Usage:
---   lua test/console.lua            (from the fft resource root)
+--   lua .workspace/test/console.lua            (from the fft resource root)
 local function load(isServer)
     local env = setmetatable({}, { __index = _G })
     env._G = env

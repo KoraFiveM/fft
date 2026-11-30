@@ -13,7 +13,7 @@ kora_lib app) and `kora_crypto` (target zone, notifications, no bespoke code).
 | Steps for one resource | `fft/steps/kora/<resource>.lua` |
 | Shared helpers and generic steps | `fft/steps/kora.lua` (`FFT.kora`) |
 | A resource's test hook (only when needed) | `<resource>/fft_hooks.lua` |
-| Offline validation | `fft/test/validate.sh` |
+| Offline validation | `fft/.workspace/test/validate.sh` |
 
 One step file and one feature file per resource, both named exactly after the
 resource. The step file registers its own feature with `K.feature('<resource>')`,
@@ -74,7 +74,7 @@ Add any that apply:
   realms and only the owning realm runs it. File scope may use only `FFT`,
   `K`, plain Lua and `GetResourceState`. Touch `exports`, natives, `Config`,
   `GlobalState`, `LocalPlayer` and `json` inside callbacks only.
-  `test/validate.sh` loads each file with those globals absent and fails on a
+  `.workspace/test/validate.sh` loads each file with those globals absent and fails on a
   violation.
 - Client and server contexts have **separate** `ctx.state`. Pass nothing between
   realms through it; assert on the server what the server knows.
@@ -340,19 +340,19 @@ Do not write scenarios that trigger these:
 ## Validate
 
 ```sh
-bash test/validate.sh
+bash .workspace/test/validate.sh
 ```
 
 It syntax-checks every Lua file, loads the step files in both realms with
 FiveM globals absent, rejects duplicate patterns, and parses every feature with
 the server's bundled parser, reporting undefined and ambiguous steps and
-features no step file registers. It also runs `test/console.lua`, which
+features no step file registers. It also runs `.workspace/test/console.lua`, which
 exercises the console error log and expected console errors against the real
 `shared/core.lua`. It executes no step: exports, labels,
 coordinates and timings are proven only by a live run with a connected client.
 
 After changing a hook or manifest, run that resource's own offline tests
-(`test/run.sh` where present) and report the result next to the result on the
+(`.workspace/test/run.sh`, or `test/run.sh` in older checkouts, where present) and report the result next to the result on the
 unmodified tree if anything fails.
 
 ## Handing over a suite

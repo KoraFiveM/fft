@@ -1,11 +1,11 @@
 // Parses every feature against the catalogue with the same bundled parser the
 // server uses, and reports undefined or ambiguous steps. Usage:
-//   node test/validate.cjs <catalogue.json> <feature>...
+//   node .workspace/test/validate.cjs <catalogue.json> <feature>...
 const fs = require('fs')
 const path = require('path')
 const registered = {}
 globalThis.exports = (name, fn) => { registered[name] = fn }
-require(path.resolve(__dirname, '../dist/parser.js'))
+require(path.resolve(__dirname, '../../dist/parser.js'))
 
 const catalogue = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
 const definitions = JSON.stringify(catalogue.definitions)
