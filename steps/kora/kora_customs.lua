@@ -1,7 +1,7 @@
 -- kora_customs: public custom shops (cosmetic AppShell app + self-service repair).
 -- The shop zones are kora_target box zones and the shop is a kora_lib AppShell
 -- app, so kora_target's and kora_lib's hooks drive them. The only resource hook
--- is server-side (kora_customs/fft_hooks_server.lua, approved seam): it clears
+-- is server-side (kora_customs/server/fft_hooks_server.lua, approved seam): it clears
 -- the tester's own entry of the file-local repair cooldown table so the repair
 -- scenarios can be repeated inside Config.selfRepair.cooldownSeconds (120).
 local K = FFT.kora

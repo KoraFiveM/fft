@@ -1,7 +1,7 @@
 -- kora_hud: client-only status HUD with its own NUI page (React).
 -- The hook only observes; the page's callbacks (kora_hud:ready,
 -- kora_hud:finishLayout) are driven from here with K.nui.
--- Needs kora_hud/fft_hooks.lua: every outgoing message goes through the raw
+-- Needs kora_hud/client/fft_hooks.lua: every outgoing message goes through the raw
 -- SendNUIMessage native from file-local code, so the hook wraps the global and
 -- keeps a log. All HUD assertions here are Lua -> NUI PAYLOAD assertions; they
 -- do not prove what the page renders. kora_hud has no server realm, so the

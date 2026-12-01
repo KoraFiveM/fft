@@ -12,7 +12,7 @@ kora_lib app) and `kora_crypto` (target zone, notifications, no bespoke code).
 | Scenarios for one resource | `fft/features/kora/<resource>.feature` |
 | Steps for one resource | `fft/steps/kora/<resource>.lua` |
 | Shared helpers and generic steps | `fft/steps/kora.lua` (`FFT.kora`) |
-| A resource's test hook (only when needed) | `<resource>/fft_hooks.lua` |
+| A resource's test hook (only when needed) | `<resource>/client/fft_hooks.lua` |
 | Offline validation | `fft/.workspace/test/validate.sh` |
 
 One step file and one feature file per resource, both named exactly after the
@@ -24,7 +24,7 @@ another resource's suite while writing a suite; report a missing helper instead.
 ## Rules
 
 1. **No functional edits.** Do not change a resource's existing files. The only
-   permitted changes inside a resource are a new `fft_hooks.lua` and the manifest
+   permitted changes inside a resource are a new `client/fft_hooks.lua` and the manifest
    line that loads it. Anything more (a "seam") needs explicit approval and is
    listed under *Approved seams* below.
 2. **Hooks only when needed.** Most suites need no hook: server exports, events,
@@ -232,17 +232,17 @@ When I trigger the app action "kora_fishing:purchase" with:
 
 ## Writing a hook
 
-Create `<resource>/fft_hooks.lua` and list it as the **last** entry of the
+Create `<resource>/client/fft_hooks.lua` and list it as the **last** entry of the
 realm's script list in the manifest, with this comment:
 
 ```lua
     -- Optional FFT hooks: returns immediately unless fft_kora_hooks is true.
-    'fft_hooks.lua'
+    'client/fft_hooks.lua'
 ```
 
-Resources whose manifest globs a directory need the file at the resource root
-with an explicit entry. Use `fft_hooks.lua` for a client hook; if a server hook
-is also needed name it `fft_hooks_server.lua`. Check the resource's own tests
+Resources whose manifest globs a directory need an explicit entry for the file.
+Put a client hook in `client/fft_hooks.lua`; if a server hook is also needed,
+use `server/fft_hooks_server.lua`. Check the resource's own tests
 for assertions about manifest contents or load order before editing it.
 
 Client template:

@@ -4,7 +4,7 @@ Feature: kora_multichar character select guards
   select, selects, creates or deletes a character, logs out or opens the scene
   studio: each of those would replace or drop the FFT character. These
   scenarios assert what the server answers to a player who is already in game,
-  through kora_multichar/fft_hooks.lua (the same Kora.callback requests
+  through kora_multichar/client/fft_hooks.lua (the same Kora.callback requests
   client.lua sends) and the public scene exports. Every driven path is a
   refusal or read-only. The server rate-limits mode and nationality requests
   to 8 per 10 seconds each; the feature stays below that in one run.

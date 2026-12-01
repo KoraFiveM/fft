@@ -1,9 +1,9 @@
 -- kora_truckrobbery: dealer start option, police-count refusal and the server-wide
 -- robbery lock (GlobalState.TruckRobbery).
 --
--- Hooks: kora_truckrobbery/fft_hooks_server.lua (approved seam: one-shot police
+-- Hooks: kora_truckrobbery/server/fft_hooks_server.lua (approved seam: one-shot police
 -- waiver for the tester and a reset that only clears a robbery the tester's
--- waived start created) and kora_truckrobbery/fft_hooks.lua (removes the local
+-- waived start created) and kora_truckrobbery/client/fft_hooks.lua (removes the local
 -- stockade and guards the start spawns). The dealer option itself is driven
 -- through kora_target with the generic steps.
 local K = FFT.kora
@@ -91,7 +91,7 @@ end)
 -- Start callback, route and drop-off rules (kora_truckrobbery/server/server.lua)
 -- ---------------------------------------------------------------------------
 
--- fft_hooks_server.lua `state`: police count and Config.ActivePolice as read by the start.
+-- server/fft_hooks_server.lua `state`: police count and Config.ActivePolice as read by the start.
 K.step('the truck robbery server should report it idle and needing {int} police', 'server', function(ctx, required)
     local state = serverState(ctx)
     ctx:equal(state.inProgress, false, 'Truck robbery in progress')

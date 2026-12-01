@@ -11,7 +11,7 @@ Feature: kora_customs public custom shops
   after asserting that answer.
 
   Repair scenarios use the approved seam (a reset of the tester's own repair
-  cooldown, kora_customs/fft_hooks_server.lua) and are tagged @seam. They also
+  cooldown, kora_customs/server/fft_hooks_server.lua) and are tagged @seam. They also
   need no other mechanic on duty: the option is hidden for everyone otherwise.
 
   Preview scenarios paint the temporary vehicle palette 0/0 first, then read

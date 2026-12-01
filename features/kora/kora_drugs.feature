@@ -7,14 +7,14 @@ Feature: kora_drugs published production data, dealer roster and rejection paths
   shared/legacy_dealers.lua and the messages from server/Cornerselling.lua and
   server/Weed.lua.
 
-  Uses the read-only hook kora_drugs/fft_hooks_server.lua (action
+  Uses the read-only hook kora_drugs/server/fft_hooks_server.lua (action
   "cornerSelling") because the corner-selling prices are server-only.
 
   Fixture: a server without the example data (Config.storage.exampleData, off
   by default) has an empty corner-selling price list, so the two corner-selling
   scenarios price "cocaine_baggy" at 20 themselves and cleanup restores the
   price list exactly. The price is saved through the admin callbacks the
-  /drugCreator cornerselling page sends (client hook kora_drugs/fft_hooks.lua),
+  /drugCreator cornerselling page sends (client hook kora_drugs/client/fft_hooks.lua),
   so the tester must be allowed to use /drugCreator. While such a scenario
   runs the price is real for every player, hence @global: anyone carrying that
   item could corner-sell it at 20 for those few seconds.

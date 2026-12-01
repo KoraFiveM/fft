@@ -4,10 +4,10 @@
 -- exports (OpenClothingRoom / OpenWardrobe, the same openSession path the shop
 -- prompt and target option call). The page's own callbacks (RegisterNUICallback
 -- in kora_clothing/client/client.lua) are run with a real fetch through K.nui,
--- with the bodies web/src/App.tsx posts; kora_clothing/fft_hooks.lua only
+-- with the bodies web/src/App.tsx posts; kora_clothing/client/fft_hooks.lua only
 -- observes what the page is sent. Authoritative checks are made on
 -- the server: money through kora_core, the routing bucket, and the
--- playerskins / playeroutfits rows through kora_clothing/fft_hooks_server.lua.
+-- playerskins / playeroutfits rows through kora_clothing/server/fft_hooks_server.lua.
 --
 -- Cleanup, in every scenario that opens a session:
 --   * an open session is cancelled,
@@ -24,7 +24,7 @@ local CLOTHING = 'kora_clothing'
 local NUI = 'kora_clothing:nui:'
 local BUCKET_BASE = 1000000 -- Config.bucket.base in kora_clothing/config.lua
 local JACKET = 11 -- Shared.components[11] = 'Jackets', category 'tops'
-local OUTFIT_PREFIX = 'fft-' -- the only names fft_hooks_server.lua will delete
+local OUTFIT_PREFIX = 'fft-' -- the only names server/fft_hooks_server.lua will delete
 
 -- ---------------------------------------------------------------------------
 -- Client helpers

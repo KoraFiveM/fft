@@ -38,7 +38,7 @@ For Kora, start compatible `kora_core`, `kora_target` and `kora_inventory`
 resources first, set `fft_adapter` to `kora` and `fft_kora_hooks` to `true`, then
 start FFT. Inventory, target and kora_lib must expose the `fftVersion()` the adapter expects and
 `fftAction(...)`; install the companion changes in those repositories. Inventory
-ships `fft_hooks.lua` in its manifest and executes it only when the replicated
+ships `client/fft_hooks.lua` in its manifest and executes it only when the replicated
 hook convar is true at inventory startup. Restart inventory after changing it.
 Kora also needs its normal database, item definitions, shop and map setup.
 
@@ -57,7 +57,7 @@ Recording uses the active character; switch to a disposable one yourself.
    Results. Export JSON for review. Client outcomes are labelled client-reported;
    use server assertions to prove inventory, money or other durable effects.
 4. For vending, stand near a streamed soda machine and use Record → Capture
-   vending fixture. Copy the fixture into `config.lua` if it must survive restart.
+   vending fixture. Copy the fixture into `shared/config.lua` if it must survive restart.
 5. Record gameplay and press F7 to stop (or use the Stop button). Review the
    original timeline alongside the editable draft. Validate, then replay it.
 6. **Debug draft** pauses before every step and keeps the scenario context.
@@ -85,7 +85,7 @@ fail a step. Client (F8) console output is not readable by scripts and is not
 captured. The log is capped at 1000 entries per run.
 
 A scenario that provokes a server console error on purpose can declare it with
-`ctx:expectConsoleError(text, resource?)` (see docs/AUTHORING.md). Matching
+`ctx:expectConsoleError(text, resource?)` (see .workspace/docs/AUTHORING.md). Matching
 lines are not counted as `CONSOLE` errors: they are listed per scenario as
 `expectedConsole` in the JSON, counted in the summary (`expectedConsole`,
 and `unmatchedConsole` for declarations that never matched) and printed as
@@ -100,12 +100,12 @@ folders. Reports and fixtures in memory are lost on restart.
 
 ## Authoring and handoff
 
-- [Create hooks and tests](docs/AUTHORING.md): API, example resource and generation workflow.
-- [Design testable resources](docs/TESTABLE_RESOURCES.md): authority, observability and cleanup.
+- [Create hooks and tests](.workspace/docs/AUTHORING.md): API, example resource and generation workflow.
+- [Design testable resources](.workspace/docs/TESTABLE_RESOURCES.md): authority, observability and cleanup.
 - [Agent instructions](AGENTS.md): implementation and review checklist.
-- [Hook backlog](HOOK_TEST_PLAN.md): proposed scenarios, not implemented coverage.
+- [Hook backlog](.workspace/notes/HOOK_TEST_PLAN.md): proposed scenarios, not implemented coverage.
 
-The runnable `examples/fft_example` resource demonstrates custom client and
+The runnable `.workspace/examples/fft_example` resource demonstrates custom client and
 server steps using the native adapter. Copy it beside FFT, `ensure fft` then
 `ensure fft_example`, refresh `/fft`, and filter `@example`. Never ensure the
 example directory inside FFT as a second copy of FFT itself.
@@ -118,7 +118,7 @@ example directory inside FFT as a second copy of FFT itself.
 - Undefined/ambiguous step: inspect the catalogue; match one Cucumber expression
   exactly and register it in the correct realm before loading the feature.
 - Timeout: inspect streamed fixtures, hook replies and server receipts. Step
-  timeout is 15 seconds and cleanup timeout is 5 seconds by default (`config.lua`).
+  timeout is 15 seconds and cleanup timeout is 5 seconds by default (`shared/config.lua`).
 - Restarting FFT clears external registrations. The import re-registers step
   definitions, but feature registration must run again: restart the test resource.
 - Existing NUI transparency changes have not been verified in a live client;

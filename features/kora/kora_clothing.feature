@@ -2,7 +2,7 @@
 Feature: kora_clothing shops, wardrobe and fitting room
   Sessions are opened through the public OpenClothingRoom / OpenWardrobe
   exports and the fitting room page's callbacks are run with a real fetch at
-  the NUI-callback level; kora_clothing/fft_hooks.lua observes what the page
+  the NUI-callback level; kora_clothing/client/fft_hooks.lua observes what the page
   is sent. Money, the routing bucket and the saved
   rows are checked on the server. Every scenario that opens a session cancels a
   session left open, puts the ped's clothes back, rewrites the saved appearance
