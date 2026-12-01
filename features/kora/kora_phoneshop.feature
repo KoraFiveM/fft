@@ -7,7 +7,7 @@ Feature: kora_phoneshop streamed phone shop map
   Not covered: that the interior renders, is walkable, has correct collision
   and does not flicker through the windows. None of that is observable from
   Lua, and no coordinate for the unit exists in the resource's source, so those
-  stay manual checks (tests/*.feature in the resource).
+  stay manual checks.
 
   Background:
     Given resource "kora_phoneshop" is running
