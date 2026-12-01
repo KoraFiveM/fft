@@ -1,6 +1,6 @@
 -- kora_scoreboard: player count, on-duty police count and police-gated
 -- activity status in the kora_lib AppShell app "qb-scoreboard:app".
--- Uses kora_scoreboard/fft_hooks.lua (action `view`): kora_lib's hook confirms
+-- Uses kora_scoreboard/client/fft_hooks.lua (action `view`): kora_lib's hook confirms
 -- the app is open but its payload summary stops above the stat values and
 -- table rows, and the figures are file-local in the scoreboard client. The
 -- hook only reports what the scoreboard last sent to its own app.

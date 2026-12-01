@@ -1,7 +1,8 @@
 # Working on FFT
 
-Read README.md and docs/AUTHORING.md before changing hooks or scenarios.
+Read README.md and .workspace/docs/AUTHORING.md before changing hooks or scenarios.
 The canonical FiveM resource name is `fft`; use `@fft/import.lua` for imports.
+Docs live in `.workspace/docs/`, offline tests in `.workspace/test/`, the example resource in `.workspace/examples/` and internal notes in `.workspace/notes/`. Resource hook files are `client/fft_hooks.lua` and `server/fft_hooks_server.lua` in each resource.
 Keep framework hooks in their own resource repositories and optional files.
 
 Before generating a test, inspect the actual resource APIs, catalogue and owning

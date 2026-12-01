@@ -231,7 +231,7 @@ K.step('I browse the {string} display of dealership {string}', 'client', functio
     -- A display vehicle can carry other vehicle options, in which case
     -- K.target answers kora_lib's interact selector and does not itself see
     -- whether the option ran. kora_target counts every option that passed
-    -- runOption's gates (kora_target/client/loop.lua:795 -> fft_hooks.lua
+    -- runOption's gates (kora_target/client/loop.lua:795 -> client/fft_hooks.lua
     -- `selections`), so fail here rather than 15 s later on the app step.
     local function selections()
         local state = exports.kora_target:fftAction('state')

@@ -14,7 +14,7 @@ trap 'rm -f "$out"' EXIT
 check() { # adapter, features...
     local adapter="$1"; shift
     echo "== adapter $adapter =="
-    lua .workspace/test/catalogue.lua "$adapter" config.lua shared/core.lua shared/adapters.lua steps/builtin.lua steps/kora.lua steps/kora/*.lua > "$out" || status=1
+    lua .workspace/test/catalogue.lua "$adapter" shared/config.lua shared/core.lua shared/adapters.lua steps/builtin.lua steps/kora.lua steps/kora/*.lua > "$out" || status=1
     node .workspace/test/validate.cjs "$out" "$@" || status=1
 }
 shopt -s nullglob

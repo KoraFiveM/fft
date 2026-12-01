@@ -2,7 +2,7 @@
 Feature: kora_hud status HUD
   kora_hud is client-only and draws in its own NUI page. Its state is
   file-local, so these scenarios observe the messages client/hud.lua sends to
-  the page through kora_hud/fft_hooks.lua, which wraps the global
+  the page through kora_hud/client/fft_hooks.lua, which wraps the global
   SendNUIMessage. Every "payload" assertion proves what Lua sent, not what the
   page rendered. The wrap is unverified live under use_experimental_fxv2_oal:
   if it cannot see the sends, every scenario fails at its first HUD step and a

@@ -63,7 +63,7 @@ end)
 -- ---------------------------------------------------------------------------
 -- Round 3: page content as opened, last-action details.
 --
--- kora_lib's hook summarises payloads to a bounded depth (kora_lib/fft_hooks.lua
+-- kora_lib's hook summarises payloads to a bounded depth (kora_lib/client/fft_hooks.lua
 -- `summary`): from the opened app (K.ui('app')) a page's content and its block
 -- titles are readable, actions inside blocks are not; from an action result
 -- only a page's content title/description are. The steps below stay inside

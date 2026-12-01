@@ -1,7 +1,7 @@
 -- kora_robberies: house break-ins (door target, progress bar, shared house state)
 -- and the police gate on store registers and safes.
 --
--- Hook: kora_robberies/fft_hooks_server.lua, built on the approved RobberyFFT
+-- Hook: kora_robberies/server/fft_hooks_server.lua, built on the approved RobberyFFT
 -- seam in server/robbery.lua. It reports a house or store as the server holds
 -- it (houses and stores live in the database and can be edited in the creator,
 -- so the feature's coordinates are checked against live data first) and resets

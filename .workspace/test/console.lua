@@ -13,7 +13,7 @@ local function load(isServer)
     env.GetGameTimer = function() return 0 end
     env.AddEventHandler = function() return {} end
     env.exports = setmetatable({}, { __call = function() end })
-    for _, file in ipairs({ 'config.lua', 'shared/core.lua' }) do assert(loadfile(file, 't', env))() end
+    for _, file in ipairs({ 'shared/config.lua', 'shared/core.lua' }) do assert(loadfile(file, 't', env))() end
     return env.FFT
 end
 

@@ -1,7 +1,7 @@
 -- kora_crafting: crafting stations (kora_target box -> 'kora_crafting:menu' app ->
 -- progress bar) and the admin creator app ('kora_crafting:creator').
 --
--- Uses kora_crafting/fft_hooks.lua. The resource has no exports and no stations
+-- Uses kora_crafting/client/fft_hooks.lua. The resource has no exports and no stations
 -- of its own, so the hook builds one throwaway station in front of the tester
 -- through the creator's own admin callbacks and deletes it afterwards. The
 -- tester therefore needs the "command" ace (server/_functions.lua isAdmin).
@@ -151,7 +151,7 @@ end)
 -- Round 3: more fixtures, creator forms and authoritative read-backs.
 -- ---------------------------------------------------------------------------
 
--- More recipe shapes, all through the same hook fixture (fft_hooks.lua
+-- More recipe shapes, all through the same hook fixture (client/fft_hooks.lua
 -- actions.fixture: up to 5 materials, 1-50 each, amount made 1-10).
 K.step('a crafting test station turns {int} {string} and {int} {string} into {int} {string}', 'client', function(ctx, costA, materialA, costB, materialB, amount, item)
     build(ctx, { makes = item, amount = amount, give = { { item = materialA, amount = costA }, { item = materialB, amount = costB } } })
@@ -164,7 +164,7 @@ K.step('a crafting test station makes {int} {string} with {int} {string} kept an
 end)
 
 -- Deletes the test station and recipe through the creator's admin delete
--- callbacks (fft_hooks.lua actions.purge), as an admin would while a player
+-- callbacks (client/fft_hooks.lua actions.purge), as an admin would while a player
 -- stands at it. The server re-publishes the station (server/data.lua
 -- kora_crafting:client:stationReload with nil).
 K.step('the crafting test data is deleted', 'client', function()
@@ -209,7 +209,7 @@ K.step('I move {int} metres away from the crafting test station', 'client', func
     assert(math.sqrt((now.x - station.aim.x) ^ 2 + (now.y - station.aim.y) ^ 2) > 5.5, 'The tester is still near the station')
 end)
 
--- kora_lib's hook records progressStart's duration (fft_hooks.lua observe);
+-- kora_lib's hook records progressStart's duration (client/fft_hooks.lua observe);
 -- kora_crafting passes the recipe's progress.time (server/craft.lua begin).
 K.step('the crafting progress bar should last {int} milliseconds', 'client', function(ctx, duration)
     local progress = ctx:waitUntil(function() return K.uiState().progress end, 'No progress bar is running')
@@ -293,7 +293,7 @@ K.step('I reopen the crafting creator', 'client', function(ctx)
 end)
 
 -- Reads the open crafting app (menu or creator) as kora_lib opened it. Only
--- view and block titles survive the hook's depth limit (fft_hooks.lua
+-- view and block titles survive the hook's depth limit (client/fft_hooks.lua
 -- actions.app), so the steps assert those: block titles carry the counts,
 -- e.g. "Required items (2)" or "Ready to craft (1)".
 local function craftingViews()

@@ -17,12 +17,12 @@ A useful request for an agent is:
 > Read this resource's instructions and normal action path. Produce one happy
 > path and one rejection scenario with server assertions, bounded client hooks,
 > deterministic fixture setup and cleanup. Reuse FFT's catalogue. Keep hook code
-> in fft_hooks.lua behind fft_kora_hooks. List required companion changes and
+> in client/fft_hooks.lua behind fft_kora_hooks. List required companion changes and
 > report which checks ran and which require a live server. Do not invent exports.
 
 ## Register custom definitions
 
-Copy `examples/fft_example` beside FFT for a complete native-mode example. Its
+Copy `.workspace/examples/fft_example` beside FFT for a complete native-mode example. Its
 manifest loads `@fft/import.lua` before shared definitions and declares FFT as a
 dependency. Feature registration runs only on the server, after definitions.
 List client-readable files in the manifest. Avoid circular dependencies: Kora
@@ -76,13 +76,13 @@ normal server validation to reject stale completions.
 
 ## Add a resource hook
 
-Keep optional Lua hooks in `fft_hooks.lua`. Include it in manifest `files`, not
+Keep optional Lua hooks in `client/fft_hooks.lua`. Include it in manifest `files`, not
 unconditionally in `client_scripts`, then load it after normal client setup:
 
 ```lua
 if GetConvar('fft_kora_hooks', 'false') == 'true' then
-    local code = assert(LoadResourceFile(GetCurrentResourceName(), 'fft_hooks.lua'))
-    assert(load(code, '@my_resource/fft_hooks.lua', 't'))()
+    local code = assert(LoadResourceFile(GetCurrentResourceName(), 'client/fft_hooks.lua'))
+    assert(load(code, '@my_resource/client/fft_hooks.lua', 't'))()
 end
 ```
 

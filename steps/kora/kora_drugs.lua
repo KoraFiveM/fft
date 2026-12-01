@@ -1,12 +1,12 @@
 -- kora_drugs: published production steps, lab entrances, the dealer roster,
 -- corner-selling settings and the usable/command rejection paths.
 --
--- Hook: kora_drugs/fft_hooks_server.lua, one read-only action `cornerSelling`.
+-- Hook: kora_drugs/server/fft_hooks_server.lua, one read-only action `cornerSelling`.
 -- Corner-selling prices are server-only by design (never in GlobalState), and
 -- the scenarios must know which items the corner seller accepts before they
 -- run /cornerSell, so the tester is proven to carry none of them.
 --
--- Hook: kora_drugs/fft_hooks.lua (client), actions `cornerPrice`,
+-- Hook: kora_drugs/client/fft_hooks.lua (client), actions `cornerPrice`,
 -- `cornerPriceSet` and `cornerPriceRemove`. A server without the example data
 -- (Config.storage.exampleData, off by default) has an empty price list, so the
 -- corner-selling scenarios price one item themselves through the admin
@@ -230,7 +230,7 @@ end
 
 local CORNER_STEP = 'CornerSelling:settings' -- server/creator.lua:23
 
--- The corner settings the cornerselling page loads, copied like fft_hooks.lua load().
+-- The corner settings the cornerselling page loads, copied like client/fft_hooks.lua load().
 local function cornerData()
     local result, err = creatorCall('kora_drugs:creator:corner:get')
     assert(type(result) == 'table' and type(result.data) == 'table', 'Could not load the corner settings: ' .. tostring(err))

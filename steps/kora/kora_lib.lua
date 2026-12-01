@@ -1,7 +1,7 @@
 -- kora_lib: notifications, text UI, menus, input dialogs, alerts, progress
 -- bars, the interact selector, callbacks and stateless utility exports.
 --
--- No new hook: kora_lib already ships fft_hooks.lua (v1), which observes every
+-- No new hook: kora_lib already ships client/fft_hooks.lua (v1), which observes every
 -- Kora.nui.send and answers surfaces through the browser's own NUI callbacks.
 -- These steps open the surfaces through the real consumer exports
 -- (exports.kora_lib:<module>_<function>, built by build/finalise.lua), so the
